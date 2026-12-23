@@ -3,7 +3,7 @@
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"PingFang SC","PingFang TC","Microsoft YaHei","Microsoft JhengHei","Noto Sans CJK SC",system-ui,sans-serif;line-height:1.5}
 body.cls{--r:20px;font-size:22px}
-[hiddɛn]{display:none!important}
+[hidden]{display:none!important}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .en{font-family:"Nunito","Comic Sans MS","Segoe UI",system-ui,sans-serif}
 #top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--pri);color:#fff;min-height:46px}
@@ -2087,7 +2087,7 @@ function doText(n){const p=n.parentElement;if(!p||p.closest(KEEP))return;const t
  const w=document.createElement('span');w.className='i18';const lead=t.match(/^\s*/)[0],tail=t.match(/\s*$/)[0];w.textContent=lead+r+tail;const z=document.createElement('span');z.className='zhx';z.textContent=t.trim();w.appendChild(z);n.replaceWith(w)}
 function walk(root){if(root.nodeType===3)return doText(root);if(root.nodeType!==1||root.closest&&root.closest(KEEP))return;
  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];let n;while(n=tw.nextNode())if(CJK.test(n.textContent))ns.push(n);ns.forEach(doText);
- [root,...root.querySelectorAll('[placɛholdɛr],[titlɛ]')].forEach(e=>{if(!e.getAttribute)return;for(const a of ['placeholder','title']){const v=e.getAttribute(a);if(v&&CJK.test(v)){const r=tr(v);if(r!==null)e.setAttribute(a,r)}}})}
+ [root,...root.querySelectorAll('[placeholder],[title]')].forEach(e=>{if(!e.getAttribute)return;for(const a of ['placeholder','title']){const v=e.getAttribute(a);if(v&&CJK.test(v)){const r=tr(v);if(r!==null)e.setAttribute(a,r)}}})}
 let busy=false;const mo=new MutationObserver(ms=>{if(busy)return;busy=true;try{for(const m of ms){if(m.type==='characterData')doText(m.target);else m.addedNodes.forEach(walk)}}finally{busy=false}});
 function start(){walk(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true});
  const _a=window.alert,_c=window.confirm,_p=window.prompt;const msg=t=>{const e=T(t);return document.body.classList.contains('zhon')&&e!==t?e+'\n'+t:e};
